@@ -1,18 +1,111 @@
-<!DOCTYPE html>
-<html>
+<<!DOCTYPE html>
+<html lang="uk">
 <head>
-	<meta charset="utf-8">
-	<title>Pokemon Search</title>
-	<script src="main.js" defer></script>
-	<link rel="stylesheet" type="text/css" href="style.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Всесвіт Покемонів — Головна</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<header>
-		<div class="search-form">
-			<input id="search" type="text" placeholder="Pokemon name" required>
-			<button id="submit"><i class="fa fa-search"></i></button>
-		</div>
-	</header>
+
+    <header class="navbar">
+        <div class="logo">POKÉMON</div>
+        <nav>
+            <a href="#about">Про світ</a>
+            <a href="#elements">Стихії</a>
+            <a href="#legends">Легенди</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-flex">
+            <div class="hero-content">
+                <h1>Відкрий дивовижний світ покемонів</h1>
+                <p>Дивовижні істоти, що мешкають у лісах, океанах, горах та небесах. Стань тренером, знайди вірних друзів та вирушай у незабутню подорож.</p>
+                <a href="#about" class="cta-btn">Дізнатися більше</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://pokemon.com" alt="Пікачу">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>Хто такі покемони?</h2>
+            <p class="subtitle">Кишенькові монстри — це загадкові істоти з унікальними здібностями, які живуть пліч-о-пліч з людьми. Вони здатні еволюціонувати, стаючи сильнішими та набуваючи нових форм.</p>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <img src="https://pokemon.com" alt="Іві">
+                    <h3>Дружба та партнерство</h3>
+                    <p>Тренери та покемони працюють як одна команда, долаючи перешкоди та розвиваючи взаємну довіру.</p>
+                </div>
+                <div class="feature-box">
+                    <img src="https://pokemon.com" alt="Чармелеон">
+                    <h3>Еволюція</h3>
+                    <p>Досягаючи певного рівня досвіду або за допомогою особливих каменів, покемони змінюють свій вигляд і силу.</p>
+                </div>
+                <div class="feature-box">
+                    <img src="https://pokemon.com" alt="Лукаріо">
+                    <h3>Турніри та ліги</h3>
+                    <p>Тренери з усього світу змагаються за значки стадіонів, щоб отримати право виступити у Лізі Чемпіонів.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="elements" class="elements-section">
+        <div class="container">
+            <h2>Основні стихії</h2>
+            <div class="elements-grid">
+                <div class="element-card fire">
+                    <img src="https://pokemon.com" alt="Чарізард">
+                    <h3>Вогонь</h3>
+                    <p>Пристрасні та потужні покемони, здатні керувати полум'ям.</p>
+                </div>
+                <div class="element-card water">
+                    <img src="https://pokemon.com" alt="Бластойз">
+                    <h3>Вода</h3>
+                    <p>Володарі морів та річок, які використовують силу водних потоків.</p>
+                </div>
+                <div class="element-card grass">
+                    <img src="https://pokemon.com" alt="Венузавр">
+                    <h3>Трава</h3>
+                    <p>Гармонійні істоти, що черпають енергію від сонця та природи.</p>
+                </div>
+                <div class="element-card electric">
+                    <img src="https://pokemon.com" alt="Райчу">
+                    <h3>Електрика</h3>
+                    <p>Швидкі та енергійні покемони, які генерують потужні розряди.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="legends" class="legends-section">
+        <div class="container legend-flex">
+            <div class="legend-text">
+                <span class="badge">Міфи та історія</span>
+                <h2>Легендарні покемони</h2>
+                <p>Існують рідкісні покемони, про яких складають легенди, як-от могутній <strong>М'юту</strong> чи володар небес <strong>Райкваза</strong>. Вважається, що саме легенди сформували континенти, створили океани та керують часом і простором.</p>
+            </div>
+            <div class="legend-gallery">
+                <div class="legend-item">
+                    <img src="https://pokemon.com" alt="М'юту">
+                    <span>М'юту</span>
+                </div>
+                <div class="legend-item">
+                    <img src="https://pokemon.com" alt="Райкваза">
+                    <span>Райкваза</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Всесвіт Покемонів. Всі права захищено.</p>
+    </footer>
+
 </body>
-</html> 
+</html>
