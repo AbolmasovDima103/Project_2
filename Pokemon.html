@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Покемон — ПокеВікі (Вільна енциклопедія)</title>
+  <style>
+    :root {
+      --bg-page: #f6f6f6;
+      --bg-paper: #ffffff;
+      --bg-muted: #f8f9fa;
+      --border: #a7d7f9;
+      --line: #c8ccd1;
+      --text: #202122;
+      --muted: #54595d;
+      --link: #0645ad;
+      --link-visited: #0b0080;
+      --accent: #3366cc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(to bottom, #eaf3ff 0%, var(--bg-page) 220px);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:visited {
+      color: var(--link-visited);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      max-width: 1280px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Ліва бічна панель */
+    .sidebar {
+      padding: 18px 14px;
+      font-size: 0.9rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, #ef5350 0 46%, #202122 46% 54%, #ffffff 54% 100%);
+      border: 3px solid #202122;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-emblem::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #202122;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-group {
+      margin-bottom: 18px;
+    }
+
+    .nav-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list li {
+      margin-bottom: 5px;
+    }
+
+    .part-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 0.86rem;
+      color: var(--link);
+      cursor: pointer;
+    }
+
+    .part-btn:hover {
+      background: #eef4ff;
+    }
+
+    .part-btn.active {
+      background: #dceaff;
+      border-color: var(--border);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Основна область статті */
+    .main-shell {
+      background: var(--bg-paper);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      background: transparent;
+      color: var(--link);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-paper);
+      border-color: var(--line);
+      color: var(--text);
+      font-weight: 600;
+      position: relative;
+      top: 1px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 8px;
+    }
+
+    .search-box input {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-size: 0.88rem;
+      width: 210px;
+    }
+
+    .search-box button {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background: #f0f2f5;
+    }
+
+    .content {
+      padding: 20px 28px 36px;
+      flex: 1;
+    }
+
+    .page-header {
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+    }
+
+    .tagline {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .part-banner {
+      background: #f3f8ff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Інфобокс */
+    .infobox {
+      float: right;
+      width: 300px;
+      margin: 0 0 16px 20px;
+      background: var(--bg-muted);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      border-radius: 3px;
+    }
+
+    .infobox-title {
+      background: #e35d5b;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 1rem;
+    }
+
+    .infobox-sub {
+      background: #2b2d42;
+      color: #ffffff;
+      text-align: center;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th,
+    .infobox td {
+      padding: 6px 8px;
+      border-top: 1px solid #e2e5e9;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .infobox th {
+      width: 42%;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Зміст */
+    .toc {
+      display: inline-block;
+      min-width: 250px;
+      background: var(--bg-muted);
+      border: 1px solid var(--line);
+      padding: 12px 16px;
+      border-radius: 3px;
+      margin: 8px 0 20px;
+      font-size: 0.9rem;
+    }
+
+    .toc-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .toc li {
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+      margin-top: 26px;
+      margin-bottom: 12px;
+      clear: left;
+    }
+
+    sup.ref {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .fact-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 0.9rem;
+    }
+
+    .fact-table th,
+    .fact-table td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .fact-table th {
+      background: var(--bg-muted);
+      width: 34%;
+    }
+
+    .refs {
+      font-size: 0.86rem;
+      padding-left: 22px;
+    }
+
+    .refs li {
+      margin-bottom: 5px;
+    }
+
+    .catlinks {
+      margin-top: 28px;
+      padding: 10px 12px;
+      background: var(--bg-muted);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-size: 0.86rem;
+    }
+
+    /* Кнопка переходу на файл головного меню внизу статті */
+    .bottom-menu-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .menu-file-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--accent);
+      color: #ffffff !important;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .menu-file-btn:hover {
+      background: #254fa3;
+      text-decoration: none;
+    }
+
+    /* Режим редагування */
+    .editor-box textarea {
+      width: 100%;
+      min-height: 320px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary {
+      background: #eef0f2;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .highlight {
+      background: #fff176;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .hidden-part {
+      display: none !important;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg-muted);
+      padding: 14px 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .main-shell {
+        border-left: none;
+        border-right: none;
+      }
+
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 18px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true"></div>
+        <div class="brand-title">ПокеВікі</div>
+        <div class="brand-sub">Вільна енциклопедія</div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Частини статті</div>
+        <ul class="nav-list">
+          <li><button type="button" class="part-btn active" data-part="all">Усі частини (2–3)</button></li>
+          <li><button type="button" class="part-btn" data-part="part1">Частина 1: Вступ і назва</button></li>
+          <li><button type="button" class="part-btn" data-part="part2">Частина 2: Історія та комерція</button></li>
+          <li><button type="button" class="part-btn" data-part="part3">Частина 3: Всесвіт і бої</button></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Розділи</div>
+        <ul class="nav-list">
+          <li><a href="#istoriya">Історія та успіх</a></li>
+          <li><a href="#media">Аніме, манга та Pokémon Go</a></li>
+          <li><a href="#svit">Світ покемонів і правила боїв</a></li>
+          <li><a href="#prymitky">Примітки</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <div class="top-bar">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabRead">Стаття</button>
+          <button type="button" class="tab-btn" id="tabEdit">Редагувати</button>
+        </div>
+
+        <form class="search-box" id="searchForm">
+          <input type="search" id="searchInput" placeholder="Пошук по статті..." aria-label="Пошук по статті" />
+          <button type="submit">Знайти</button>
+          <button type="button" id="clearSearch">Скинути</button>
+        </form>
+      </div>
+
+      <main class="content" id="readView">
+        <div class="page-header">
+          <h1>Покемон</h1>
+          <span class="tagline">Матеріал з ПокеВікі — вільної енциклопедії (продовження / частини 2–3)</span>
+        </div>
+
+        <div class="part-banner" id="partBanner">
+          <span id="partBannerText">Показано повну статтю-продовження (2-га та 3-тя частини).</span>
+          <a href="#prymitky">Джерела [1]–[9]</a>
+        </div>
+
+        <aside class="infobox" aria-label="Інформаційна картка Покемон">
+          <div class="infobox-title">Покемон</div>
+          <div class="infobox-sub">яп. Pocket Monster (Pocketto Monsutā) · англ. Pokémon</div>
+          <table>
+            <tr>
+              <th>Тип</th>
+              <td>Медіафраншиза</td>
+            </tr>
+            <tr>
+              <th>Творець</th>
+              <td>Сатосі Тадзірі</td>
+            </tr>
+            <tr>
+              <th>Рік створення</th>
+              <td>1996</td>
+            </tr>
+            <tr>
+              <th>Розробник перших ігор</th>
+              <td>Game Freak</td>
+            </tr>
+            <tr>
+              <th>Власник знака</th>
+              <td>The Pokémon Company</td>
+            </tr>
+            <tr>
+              <th>Оцінка вартості</th>
+              <td>$95 млрд США (на 2020 рік)<sup class="ref">[4]</sup></td>
+            </tr>
+            <tr>
+              <th>Кількість видів</th>
+              <td>1025 (станом на серпень 2025)<sup class="ref">[9]</sup></td>
+            </tr>
+            <tr>
+              <th>Pokémon Go</th>
+              <td>З липня 2016 (iOS, Android)</td>
+            </tr>
+          </table>
+        </aside>
+
+        <div id="articleBody">
+          <section data-part="part1">
+            <p>
+              <strong>«Покемон»</strong> (яп. <em>Pocket Monster</em>, <em>Pocketto Monsutā</em><sup class="ref">[~1]</sup>; англ. <em>Pokémon</em>, від англ. <em>Pocket Monster</em> — «Кишеньковий монстр»<sup class="ref">[1]</sup>) — медіафраншиза, створена <strong>Сатосі Тадзірі</strong> в <strong>1996 році</strong>. Товарний знак «Покемон» належить <strong>The Pokémon Company</strong>.
+            </p>
+          </section>
+
+          <nav class="toc" aria-label="Зміст">
+            <div class="toc-title">Зміст</div>
+            <ol>
+              <li><a href="#istoriya">Історія та комерційний успіх</a></li>
+              <li><a href="#media">Аніме, манга, карткова гра та Pokémon Go</a></li>
+              <li><a href="#svit">Всесвіт покемонів, тренери та правила боїв</a></li>
+              <li><a href="#prymitky">Примітки</a></li>
+            </ol>
+          </nav>
+
+          <section data-part="part2">
+            <h2 id="istoriya">Історія та комерційний успіх</h2>
+            <p>
+              «Покемон» вперше з'явився як пара ігор, розроблених студією <strong>Game Freak</strong>, і після цього став другою у світі за популярністю серією комп'ютерних ігор, поступившись <em>Mario</em> від <strong>Nintendo</strong><sup class="ref">[2]</sup><sup class="ref">[3]</sup>.
+            </p>
+            <p>
+              У <strong>2020 році</strong> загальна вартість франшизи «Покемон» оцінювалася в <strong>95 мільярдів доларів США</strong><sup class="ref">[4]</sup>, і вона є однією з найкасовіших медіафраншиз за всю історію.
+            </p>
+
+            <h2 id="media">Аніме, манга, карткова гра та Pokémon Go</h2>
+            <p>
+              За мотивами ігор існує <strong>аніме</strong>, що користується колосальним успіхом у світі, а також <strong>манга</strong>, <strong>колекційна карткова гра</strong> та інші супутні товари<sup class="ref">[5]</sup><sup class="ref">[6]</sup><sup class="ref">[7]</sup><sup class="ref">[8]</sup>.
+            </p>
+            <p>
+              З <strong>липня 2016 року</strong> набула широкого поширення по світу і серйозного суспільного резонансу гра <strong>Pokémon Go</strong> для <strong>iOS</strong> та <strong>Android</strong> для інтерактивного лову покемонів у віртуально доповненому реальному світі (на реальних об'єктах по всій території планети).
+            </p>
+
+            <table class="fact-table">
+              <thead>
+                <tr>
+                  <th>Показник / Елемент</th>
+                  <th>Ключові деталі</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Позиція серед ігрових серій</td>
+                  <td>2-ге місце у світі (після <em>Mario</em> від Nintendo)</td>
+                </tr>
+                <tr>
+                  <td>Вартість франшизи (2020)</td>
+                  <td>95 млрд доларів США</td>
+                </tr>
+                <tr>
+                  <td>Формати медіа</td>
+                  <td>Відеоігри, аніме, манга, колекційна карткова гра, супутні товари</td>
+                </tr>
+                <tr>
+                  <td>Pokémon Go</td>
+                  <td>Запуск у липні 2016 року для iOS та Android (доповнена реальність)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section data-part="part3">
+            <h2 id="svit">Всесвіт покемонів, тренери та правила боїв</h2>
+            <p>
+              Саме слово «покемон» означає істоту, що має надприродні здібності. На момент <strong>серпня 2025 року</strong> існує <strong>1025</strong> різновидів покемонів<sup class="ref">[9]</sup>.
+            </p>
+            <p>
+              За сюжетом люди, які називаються <strong>тренерами покемонів</strong>, навчають їх для битв з покемонами інших тренерів. Бої проходять до моменту, поки один із покемонів не падає непритомний або його тренер не здається, — <strong>до смерті сутички не відбуваються ніколи</strong>. Як правило, сильні та досвідчені тренери покемонів користуються повагою.
+            </p>
+          </section>
+
+          <section data-part="part3">
+            <h2 id="prymitky">Примітки</h2>
+            <ol class="refs">
+              <li>[~1] Японська назва: <em>Pocket Monster</em> (<em>Pocketto Monsutā</em>).</li>
+              <li>[1] Від англ. <em>Pocket Monster</em> — «Кишеньковий монстр».</li>
+              <li>[2] Перші дві гри розроблені студією Game Freak (1996).</li>
+              <li>[3] Друга за популярністю серія комп'ютерних ігор у світі після <em>Mario</em> (Nintendo).</li>
+              <li>[4] Оцінка вартості франшизи у 2020 році — $95 млрд США.</li>
+              <li>[5] Аніме-серіал за мотивами ігор.</li>
+              <li>[6] Манга за мотивами франшизи.</li>
+              <li>[7] Колекційна карткова гра «Покемон».</li>
+              <li>[8] Інші супутні товари та мерч.</li>
+              <li>[9] Станом на серпень 2025 року налічується 1025 різновидів покемонів.</li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="catlinks">
+          <strong>Категорії:</strong>
+          <a href="#istoriya">Медіафраншизи</a> ·
+          <a href="#istoriya">Комп'ютерні ігри 1996</a> ·
+          <a href="#media">Аніме та манга</a> ·
+          <a href="#media">Pokémon Go</a> ·
+          <a href="#svit">Покемони</a>
+        </div>
+
+        <div class="bottom-menu-box">
+          <span>Перейти до файлу головного меню (поки що білий екран):</span>
+          <a href="index.html" class="menu-file-btn">Головне меню (index.html) →</a>
+        </div>
+      </main>
+
+      <div class="content editor-box" id="editView" style="display: none;">
+        <div class="page-header">
+          <h1>Редагування: Покемон</h1>
+          <span class="tagline">Зміни зберігаються у браузері (localStorage)</span>
+        </div>
+        <textarea id="htmlEditor" aria-label="HTML-код статті"></textarea>
+        <div class="editor-actions">
+          <button type="button" class="btn-primary" id="saveEditBtn">Зберегти зміни</button>
+          <button type="button" class="btn-secondary" id="resetEditBtn">Скинути до початкового тексту</button>
+        </div>
+      </div>
+
+      <footer>
+        <span>ПокеВікі — сторінка-продовження (частини 2–3)</span>
+        <span>
+          <a href="index.html">Головне меню (index.html)</a> ·
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Нагору</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "poke_wiki_article_html_v1";
+    const articleBody = document.getElementById("articleBody");
+    const initialHTML = articleBody.innerHTML;
+
+    const savedHTML = localStorage.getItem(STORAGE_KEY);
+    if (savedHTML) {
+      articleBody.innerHTML = savedHTML;
+    }
+
+    // Перемикання частин (1, 2, 3 або всі)
+    const partButtons = document.querySelectorAll(".part-btn");
+    const partBannerText = document.getElementById("partBannerText");
+
+    const bannerMessages = {
+      all: "Показано повну статтю-продовження (2-га та 3-тя частини).",
+      part1: "Частина 1: Вступ, походження назви та правовласники.",
+      part2: "Частина 2: Історія франшизи, вартість ($95 млрд), медіа та Pokémon Go.",
+      part3: "Частина 3: Світ покемонів (1025 видів), тренери, правила боїв та примітки."
+    };
+
+    partButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.part;
+        partButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const sections = articleBody.querySelectorAll("section[data-part]");
+        sections.forEach((sec) => {
+          if (selected === "all" || sec.dataset.part === selected) {
+            sec.classList.remove("hidden-part");
+          } else {
+            sec.classList.add("hidden-part");
+          }
+        });
+
+        partBannerText.textContent = bannerMessages[selected] || bannerMessages.all;
+      });
+    });
+
+    // Вкладки "Стаття" та "Редагувати"
+    const tabRead = document.getElementById("tabRead");
+    const tabEdit = document.getElementById("tabEdit");
+    const readView = document.getElementById("readView");
+    const editView = document.getElementById("editView");
+    const htmlEditor = document.getElementById("htmlEditor");
+
+    tabRead.addEventListener("click", () => {
+      tabRead.classList.add("active");
+      tabEdit.classList.remove("active");
+      readView.style.display = "block";
+      editView.style.display = "none";
+    });
+
+    tabEdit.addEventListener("click", () => {
+      tabEdit.classList.add("active");
+      tabRead.classList.remove("active");
+      htmlEditor.value = articleBody.innerHTML.trim();
+      readView.style.display = "none";
+      editView.style.display = "block";
+    });
+
+    document.getElementById("saveEditBtn").addEventListener("click", () => {
+      articleBody.innerHTML = htmlEditor.value;
+      localStorage.setItem(STORAGE_KEY, articleBody.innerHTML);
+      tabRead.click();
+    });
+
+    document.getElementById("resetEditBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      articleBody.innerHTML = initialHTML;
+      htmlEditor.value = initialHTML.trim();
+      tabRead.click();
+    });
+
+    // Пошук по тексту статті
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+
+    function removeHighlights() {
+      articleBody.querySelectorAll("mark.highlight").forEach((mark) => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+    }
+
+    function highlightText(root, query) {
+      const lowerQuery = query.toLowerCase();
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.toLowerCase().includes(lowerQuery)) {
+          textNodes.push(node);
+        }
+      }
+
+      textNodes.forEach((textNode) => {
+        const value = textNode.nodeValue;
+        const lowerValue = value.toLowerCase();
+        let startIndex = 0;
+        const frag = document.createDocumentFragment();
+
+        while (startIndex < value.length) {
+          const matchIndex = lowerValue.indexOf(lowerQuery, startIndex);
+          if (matchIndex === -1) {
+            frag.appendChild(document.createTextNode(value.slice(startIndex)));
+            break;
+          }
+          if (matchIndex > startIndex) {
+            frag.appendChild(document.createTextNode(value.slice(startIndex, matchIndex)));
+          }
+          const mark = document.createElement("mark");
+          mark.className = "highlight";
+          mark.textContent = value.slice(matchIndex, matchIndex + query.length);
+          frag.appendChild(mark);
+          startIndex = matchIndex + query.length;
+        }
+
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      removeHighlights();
+      const q = searchInput.value.trim();
+      if (!q) return;
+
+      // Показуємо всі частини, щоб знайти збіг
+      document.querySelector('.part-btn[data-part="all"]').click();
+      highlightText(articleBody, q);
+
+      const firstMatch = articleBody.querySelector("mark.highlight");
+      if (firstMatch) {
+        firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      removeHighlights();
+    });
+  </script>
+</body>
+</html>
