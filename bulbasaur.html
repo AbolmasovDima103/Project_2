@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бульбазавр 🌱</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #b8f5a8, #42a66b);
+            color: #174d32;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: #f3fff0;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px #236b4040;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 5px;
+        }
+
+        .number {
+            color: #70a87a;
+            font-size: 18px;
+        }
+
+        .pokemon {
+            width: 230px;
+            max-width: 80%;
+            margin: 15px auto;
+            display: block;
+        }
+
+        .description {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .types {
+            margin: 20px;
+        }
+
+        .type {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: white;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .grass {
+            background: #55ad45;
+        }
+
+        .poison {
+            background: #9955aa;
+        }
+
+        .info {
+            background: #e1f5d9;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .info h2 {
+            text-align: center;
+        }
+
+        .stat {
+            margin: 12px 0;
+        }
+
+        .bar {
+            height: 12px;
+            background: #c9e8c0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: #49a85a;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #369b54;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #247b3e;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #699275;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="number">№ 001 • NATIONAL POKÉDEX</div>
+
+    <h1>Бульбазавр 🌱</h1>
+
+    <img class="pokemon"
+         src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
+         alt="Бульбазавр">
+
+    <div class="types">
+        <span class="type grass">Травяной 🌿</span>
+        <span class="type poison">Ядовитый ☠️</span>
+    </div>
+
+    <p class="description">
+        Бульбазавр — милый покемон первого поколения.
+        На его спине находится загадочная луковица,
+        которая растёт вместе с ним и получает энергию
+        от солнечного света.
+    </p>
+
+    <div class="info">
+        <h2>📖 Характеристики</h2>
+        <p><b>Номер:</b> #001</p>
+        <p><b>Рост:</b> 0,7 м</p>
+        <p><b>Вес:</b> 6,9 кг</p>
+        <p><b>Категория:</b> Семенной покемон</p>
+        <p><b>Способность:</b> Перерастание</p>
+    </div>
+
+    <div class="info">
+        <h2>⚔️ Характеристики в бою</h2>
+
+        <div class="stat">
+            HP — 45
+            <div class="bar"><div class="fill" style="width:45%"></div></div>
+        </div>
+
+        <div class="stat">
+            Атака — 49
+            <div class="bar"><div class="fill" style="width:49%"></div></div>
+        </div>
+
+        <div class="stat">
+            Защита — 49
+            <div class="bar"><div class="fill" style="width:49%"></div></div>
+        </div>
+
+        <div class="stat">
+            Скорость — 45
+            <div class="bar"><div class="fill" style="width:45%"></div></div>
+        </div>
+    </div>
+
+    <div class="info">
+        <h2>✨ Интересные факты</h2>
+        <ul>
+            <li>Бульбазавр — первый покемон в Pokédex.</li>
+            <li>Он относится сразу к двум типам.</li>
+            <li>Его луковица постепенно превращается в цветок.</li>
+            <li>Он эволюционирует в Ивизавра.</li>
+        </ul>
+    </div>
+
+    <button onclick="alert('Бульбазавр использует Лиственный вихрь! 🌿')">
+        Использовать атаку 🌱
+    </button>
+
+<a href="litten.html" class="link-button">
+    Перейти к Литтену 🔥
+</a>
+
+<footer>
+    Сделано с любовью к Pokémon 💚
+</footer>
+
+</div>
+
+</body>
+</html>

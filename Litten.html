@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Litten — Огненный покемон</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #100c0c;
+  color: white;
+}
+
+header {
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #270909, #8b160e);
+}
+
+header h1 {
+  font-size: 42px;
+  color: #ff5733;
+  text-shadow: 0 0 15px #ff3300;
+}
+
+nav {
+  background: #1c1515;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: #ff7955;
+  text-decoration: none;
+  margin: 15px;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: radial-gradient(circle, #582016, #100c0c 70%);
+}
+
+.hero h2 {
+  font-size: 35px;
+  color: #ff6845;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.7;
+  color: #ddd;
+}
+
+.litten {
+  font-size: 130px;
+  margin: 20px;
+  filter: drop-shadow(0 0 20px #ff3c00);
+  animation: fire 2s infinite alternate;
+}
+
+@keyframes fire {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+section {
+  padding: 45px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  color: #ff6845;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #211717;
+  padding: 25px;
+  border: 1px solid #64251b;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #a52b19;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+}
+
+.stat {
+  background: #301b18;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: #ff6845;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #1c1515;
+  color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 LITTEN 🔥</h1>
+  <p>Маленький огненный боец!</p>
+</header>
+
+<nav>
+  <a href="#about">О покемоне</a>
+  <a href="#stats">Характеристики</a>
+  <a href="#evolution">Эволюция</a>
+</nav>
+
+<div class="hero">
+  <div class="litten">🐈‍⬛</div>
+  <h2>Знакомьтесь — Литтен!</h2>
+  <p>
+    Литтен — огненный покемон, похожий на маленького чёрного котёнка.
+    Он независимый, осторожный и очень сильный.
+    Не позволяй его милому виду себя обмануть!
+  </p>
+</div>
+
+<section id="about">
+  <h2>📖 О Литтене</h2>
+  <div class="card">
+    <p>
+      Литтен — стартовый покемон региона Алола.
+      Он относится к огненному типу и обладает способностью
+      Blaze, которая усиливает огненные атаки.
+    </p>
+    <br>
+    <p>🔥 Тип: Огонь</p>
+    <p>🐾 Категория: Покемон-котёнок</p>
+    <p>📏 Рост: 0,4 м</p>
+    <p>⚖️ Вес: 4,3 кг</p>
+  </div>
+</section>
+
+<section id="stats">
+  <h2>⚔️ Характеристики</h2>
+  <div class="stats">
+    <div class="stat">
+      <strong>45</strong>
+      HP
+    </div>
+    <div class="stat">
+      <strong>65</strong>
+      Атака
+    </div>
+    <div class="stat">
+      <strong>40</strong>
+      Защита
+    </div>
+    <div class="stat">
+      <strong>60</strong>
+      Скорость
+    </div>
+  </div>
+</section>
+
+<section id="evolution">
+  <h2>🧬 Эволюция</h2>
+  <div class="card">
+    <h3>1. Litten 🔥</h3>
+    <p>Маленький огненный котёнок.</p>
+  </div>
+  <div class="card">
+    <h3>2. Torracat 🐈</h3>
+    <p>Более сильная и быстрая форма Литтена.</p>
+  </div>
+  <div class="card">
+    <h3>3. Incineroar 💪</h3>
+    <p>Мощный огненный и тёмный покемон.</p>
+  </div>
+</section>
+
+<footer>
+  <p>🔥 LITTEN FAN PAGE 🔥</p>
+  <p>Создано с любовью к Pokémon</p>
+
+  <a href="bulbasaur.html" class="back-button">
+    Вернуться к Бульбазавру 🌱
+  </a>
+</footer>
+
+</body>
+</html>
